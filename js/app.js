@@ -543,26 +543,36 @@
     return text;
   }
 
+  function getBriefUrls() {
+    const p = DATA.profile;
+    const msg = buildBriefText();
+    const subjText = `Fragrance Brief — ${state.briefBrandName.trim() || 'New Brand'}`;
+    const subj = encodeURIComponent(subjText);
+    const body = encodeURIComponent(msg);
+    return {
+      msg,
+      waUrl: `https://wa.me/${p.whatsappNumber}?text=${body}`,
+      gmailUrl: `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(p.email)}&su=${subj}&body=${body}`,
+      mailUrl: `mailto:${p.email}?subject=${subj}&body=${body}`
+    };
+  }
+
   function syncBriefLinks() {
-    const updated = buildBriefText();
+    const { msg, waUrl, gmailUrl, mailUrl } = getBriefUrls();
     const box = document.getElementById('briefSummaryBox');
     const waLink = document.getElementById('briefWaLink');
+    const gmailLink = document.getElementById('briefGmailLink');
     const mailLink = document.getElementById('briefMailLink');
-    if (box) box.innerHTML = updated.replace(/\n/g, '<br>');
-    if (waLink) waLink.href = `https://wa.me/${DATA.profile.whatsappNumber}?text=${encodeURIComponent(updated)}`;
-    if (mailLink) {
-      const subj = encodeURIComponent(`Fragrance Brief — ${state.briefBrandName.trim() || 'New Brand'}`);
-      mailLink.href = `mailto:${DATA.profile.email}?subject=${subj}&body=${encodeURIComponent(updated)}`;
-    }
+    if (box) box.innerHTML = msg.replace(/\n/g, '<br>');
+    if (waLink) waLink.href = waUrl;
+    if (gmailLink) gmailLink.href = gmailUrl;
+    if (mailLink) mailLink.href = mailUrl;
   }
 
   function renderBriefDrawer() {
     const labels = ui();
     const p = DATA.profile;
-    const briefMessage = buildBriefText();
-    const waUrl = `https://wa.me/${p.whatsappNumber}?text=${encodeURIComponent(briefMessage)}`;
-    const mailSubject = encodeURIComponent(`Fragrance Brief — ${state.briefBrandName.trim() || 'New Brand'}`);
-    const mailUrl = `mailto:${p.email}?subject=${mailSubject}&body=${encodeURIComponent(briefMessage)}`;
+    const { msg: briefMessage, waUrl, gmailUrl, mailUrl } = getBriefUrls();
 
     els.briefContent.innerHTML = `
       <div class="brief-header">
@@ -611,6 +621,10 @@
               <span>${labels.sendWa}</span>
               <span>→</span>
             </a>
+            <a href="${gmailUrl}" target="_blank" rel="noopener noreferrer" class="brief-cta-secondary" id="briefGmailLink">
+              <span>${labels.sendGmail}</span>
+              <span>↗</span>
+            </a>
             <a href="${mailUrl}" class="brief-cta-secondary" id="briefMailLink">
               <span>${labels.sendEmail}</span>
               <span>↗</span>
@@ -653,6 +667,13 @@
     document.getElementById('briefMsgInput').addEventListener('input', (e) => {
       state.briefMessage = e.target.value;
       syncBriefLinks();
+    });
+
+    document.getElementById('briefMailLink').addEventListener('click', () => {
+      const msg = buildBriefText();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(msg);
+      }
     });
 
     document.getElementById('briefCopyBtn').addEventListener('click', () => {
