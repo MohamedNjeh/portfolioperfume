@@ -89,6 +89,8 @@
   let dragStartScroll = 0;
   let dragMoved = 0;
 
+  const isNativeTouchScroll = () => window.innerWidth <= 820;
+
   function updateTrackBounds() {
     if (state.route === 'project' && els.projectTrack) {
       projectMaxScroll = Math.max(0, els.projectTrack.scrollWidth - window.innerWidth);
@@ -97,7 +99,7 @@
   }
 
   function animateTracks() {
-    if (state.route === 'project' && els.projectTrack) {
+    if (state.route === 'project' && els.projectTrack && !isNativeTouchScroll()) {
       state.projectX += (state.projectTargetX - state.projectX) * 0.14;
       els.projectTrack.style.transform = `translate3d(${-state.projectX}px, 0, 0)`;
       syncProjectSlideIndicator();
@@ -115,15 +117,24 @@
   function initHorizontalInteractions() {
     window.addEventListener('resize', updateTrackBounds);
 
+    if (els.projectStage) {
+      els.projectStage.addEventListener('scroll', () => {
+        if (state.route === 'project' && isNativeTouchScroll()) {
+          state.projectX = els.projectStage.scrollLeft;
+          syncProjectSlideIndicator();
+        }
+      }, { passive: true });
+    }
+
     window.addEventListener('wheel', (e) => {
-      if (state.briefOpen || state.route !== 'project') return;
+      if (state.briefOpen || state.route !== 'project' || isNativeTouchScroll()) return;
       const delta = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
       updateTrackBounds();
       state.projectTargetX = Math.min(Math.max(0, state.projectTargetX + delta * 1.15), projectMaxScroll);
     }, { passive: true });
 
     window.addEventListener('pointerdown', (e) => {
-      if (state.briefOpen || state.route !== 'project') return;
+      if (state.briefOpen || state.route !== 'project' || isNativeTouchScroll()) return;
       if (e.target.closest('button, a, input, textarea, video')) return;
       if (!e.target.closest('#viewProject')) return;
       isDragging = true;
@@ -183,6 +194,7 @@
     document.body.classList.toggle('is-about', state.route === 'about');
     els.closeX.classList.toggle('visible', state.route === 'project');
     els.navFixed.classList.toggle('has-filters', state.route === 'work');
+    els.navFixed.classList.toggle('is-project', state.route === 'project');
 
     renderBottomLeftAndCenter();
   }
@@ -381,7 +393,7 @@
                 return `
                   <article class="work-card" data-cursor="arrow" data-client="${client.slug}" data-idx="${idx}">
                     <div class="work-thumb" data-ratio="${item.ratio}">
-                      <img src="${thumbSrc}" alt="${client.name} ${idx + 1}" loading="lazy">
+                      <img src="${thumbSrc}" alt="${client.name} ${idx + 1}" loading="lazy" decoding="async">
                       ${badge}
                     </div>
                   </article>
@@ -421,6 +433,7 @@
     const client = getCurrentClient();
     state.projectX = 0;
     state.projectTargetX = 0;
+    if (els.projectStage) els.projectStage.scrollLeft = 0;
     state.activeSlideIdx = state.initialSlideIdx || 0;
 
     els.projectTrack.innerHTML = '';
@@ -474,8 +487,13 @@
     updateTrackBounds();
     const targetLeft = target.offsetLeft - (window.innerWidth * 0.16);
     const clamped = Math.min(Math.max(0, targetLeft), projectMaxScroll);
-    state.projectTargetX = clamped;
-    if (instant) state.projectX = clamped;
+    if (isNativeTouchScroll() && els.projectStage) {
+      els.projectStage.scrollTo({ left: clamped, behavior: instant ? 'auto' : 'smooth' });
+      state.projectX = clamped;
+    } else {
+      state.projectTargetX = clamped;
+      if (instant) state.projectX = clamped;
+    }
     state.activeSlideIdx = idx;
     updateSlideIndicesUI();
     if (!instant) {
