@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mohamed Njeh — AI Visual Creator</title>
+  <meta name="description" content="Mohamed Njeh is an AI Visual Creator crafting luxury perfume visuals for ByMoudz, Reef Perfumes UK, Salsabeel Her, Salsabeel Him &amp; Bayda Parfum.">
+  <meta property="og:title" content="Mohamed Njeh — AI Visual Creator">
+  <meta property="og:description" content="Luxury AI fragrance campaign visuals that preserve bottle fidelity and brand soul.">
+  <link rel="icon" type="image/png" href="assets/career/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="is-about">
+
+  <!-- Initial Session Loader -->
+  <div class="loader is-active" id="loader" aria-hidden="true">
+    <div class="etiquette-loader">
+      <div class="loader-brand">MOHAMED NJEH &copy;</div>
+      <div class="loader-sub">AI VISUAL CREATOR</div>
+      <div class="progress-load">
+        <div class="progress-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Diagonal Arrow Cursor -->
+  <div class="cursor-arrow" id="cursorArrow" aria-hidden="true">
+    <svg viewBox="0 0 44 44">
+      <path d="M11 33L33 11M33 11H15M33 11V29" stroke-width="1.35" stroke-linecap="square" stroke-linejoin="miter"/>
+    </svg>
+  </div>
+
+  <!-- Fixed Top-Left Signature Card -->
+  <a href="#/about" class="etiquette" aria-label="Mohamed Njeh About Me">
+    <div class="etiquette-inner">
+      <span class="etiquette-wordmark">MOHAMED NJEH<span class="copy-mark">&copy;</span></span>
+      <span class="etiquette-role" id="etiquetteRole">AI VISUAL CREATOR</span>
+    </div>
+  </a>
+
+  <!-- Top-Right Thin White Close Button (Gallery Lightbox View) -->
+  <button type="button" class="close-x" id="closeX" aria-label="Close gallery">
+    <svg viewBox="0 0 34 34" fill="none">
+      <path d="M4 4L30 30M30 4L4 30"/>
+    </svg>
+  </button>
+
+  <!-- View 1 (Default Landing): About Me & Perfume House Partners -->
+  <main class="view about-page is-active" id="viewAbout" aria-label="About Mohamed Njeh">
+    <div id="aboutContent"></div>
+  </main>
+
+  <!-- View 2: Clean Client-Organized Work Showcase -->
+  <section class="view work-page" id="viewWork" aria-label="Selected Fragrance Work">
+    <div id="workContent"></div>
+  </section>
+
+  <!-- View 3: Full-Screen Visual Gallery Lightbox -->
+  <section class="view" id="viewProject" aria-label="Campaign Gallery">
+    <div class="project-stage" id="projectStage">
+      <div class="project-track" id="projectTrack"></div>
+    </div>
+  </section>
+
+  <!-- Simple Campaign Brief Drawer -->
+  <div class="brief-overlay" id="briefOverlay"></div>
+  <aside class="brief-drawer" id="briefDrawer" role="dialog" aria-modal="true" aria-label="Send a Campaign Brief">
+    <div id="briefContent"></div>
+  </aside>
+
+  <!-- Fixed Bottom Navigation Bar -->
+  <nav class="nav-fixed" id="navFixed" aria-label="Primary Navigation">
+    <div class="nav-fixed-left" id="navLeft"></div>
+    <div class="nav-fixed-center" id="navCenter"></div>
+    <div class="nav-fixed-right">
+      <a href="#/about" class="nav-link" id="navAbout">
+        <svg class="nav-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3">
+          <path d="M1 6h9.5M7 2.5L10.5 6 7 9.5"/>
+        </svg>
+        <span class="nav-text">ABOUT ME</span>
+      </a>
+      <a href="#/work" class="nav-link" id="navWork">
+        <svg class="nav-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3">
+          <path d="M1 6h9.5M7 2.5L10.5 6 7 9.5"/>
+        </svg>
+        <span class="nav-text">WORK</span>
+      </a>
+      <button type="button" class="nav-link" id="navContact">
+        <svg class="nav-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3">
+          <path d="M1 6h9.5M7 2.5L10.5 6 7 9.5"/>
+        </svg>
+        <span class="nav-text">SEND BRIEF</span>
+      </button>
+      <a href="https://www.instagram.com/mohamed.filmz/" target="_blank" rel="noopener noreferrer" class="ig-badge" aria-label="Instagram">
+        <span>IG</span>
+      </a>
+      <button type="button" class="lang-toggle" id="langToggle" data-lang="en" aria-label="Toggle English / French">
+        <span class="lang-dot"><span id="langDotText">FR</span></span>
+      </button>
+    </div>
+  </nav>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
